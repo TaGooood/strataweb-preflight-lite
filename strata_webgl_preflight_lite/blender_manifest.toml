@@ -1,0 +1,12 @@
+schema_version = "1.0.0"
+id = "strata_webgl_preflight_lite"
+version = "0.2.0"
+name = "StrataWeb Preflight Lite (Free WebGL/Three.js Auditor)"
+tagline = "Free 1-click Blender WebGL/Three.js triangle, draw-call, Principled BSDF, texture & mobile LCP preflight auditor"
+maintainer = "Ethan Tang (Strata3D)"
+type = "add-on"
+blender_version_min = "4.2.0"
+license = [
+  "SPDX:GPL-3.0-or-later",
+]
+tags = ["Import-Export", "3D View", "Pipeline"]
