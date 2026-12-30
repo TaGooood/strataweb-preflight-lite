@@ -1,0 +1,30 @@
+schema_version = "1.0.0"
+
+id = "strata_webgl_preflight"
+version = "0.3.0"
+name = "StrataWeb WebGL Preflight"
+tagline = "Audit triangles, draw calls, scales & textures for WebGL/glTF"
+maintainer = "Haishan Tang <ths5233v8@gmail.com>"
+type = "add-on"
+
+website = "https://github.com/TaGooood/strataweb-preflight-lite"
+support = "https://github.com/TaGooood/strataweb-preflight-lite/issues"
+tags = ["Import-Export", "3D View", "Pipeline"]
+
+blender_version_min = "4.2.0"
+
+license = [
+  "SPDX:GPL-3.0-or-later",
+]
+
+copyright = [
+  "2026 Haishan Tang",
+]
+
+[build]
+paths_exclude_pattern = [
+  "__pycache__/",
+  "/.git/",
+  "/*.zip",
+  ".DS_Store",
+]

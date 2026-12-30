@@ -1,56 +1,49 @@
-# StrataWeb Preflight Lite (Free Blender 4.2–5.3 WebGL/Three.js Auditor)
+# StrataWeb WebGL Preflight
 
 [![Blender 4.2 - 5.3](https://img.shields.io/badge/Blender-4.2%20%E2%80%93%205.3-orange)](https://www.blender.org/)
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
 
-**Free, open-source 1-click WebGL/Three.js preflight auditor right inside Blender's 3D Viewport sidebar (`N`).**
+**Free, open-source (GPL-3.0-or-later) WebGL & glTF 2.0 scene preflight auditor inside Blender's 3D Viewport sidebar (`N`).**
 
-Catch mobile LCP killers, draw-call explosions, unapplied scales, oversized textures, and non-Principled materials *before* exporting your `.glb` to Three.js, React Three Fiber, or Webflow.
+Catch mobile triangle spikes, draw-call explosions, unapplied scales, non-Principled materials, missing UV maps, and oversized textures *before* exporting `.glb` / `.gltf` assets to Three.js, React Three Fiber, Godot, or mobile WebGL.
 
-![1:1 Blender Camera Sync vs Live WebGL2 Comparison](assets/camera-sync-compare.png)
-
----
-
-## Features (Free Lite v0.2.0)
-
-- **Instant Triangle & Draw-Call Audit**: Counts evaluated triangles and material-slot draw calls across visible or selected meshes.
-- **Unapplied Scale Detector**: Flags objects with non-`1.0` scales that distort normals or animations in glTF.
-- **Material & Texture Budget Checks**: Detects non-Principled BSDF nodes (glTF export fallback risk) and textures exceeding your chosen `1024px` or `2048px` mobile budget.
-- **Estimated GLB Budget**: Calculates raw and Draco-compressed GLB size estimates plus a clear `PASS` / `WARN` / `FAIL` mobile LCP grade.
-- **Locale-Safe & Zero Telemetry**: Works on English, Chinese, Japanese, and other Blender UI locales (`node.type == 'BSDF_PRINCIPLED'`); zero outbound network requests.
+![StrataWeb WebGL Preflight running in Blender 5.3.1](assets/preview_webgl_preflight.png)
 
 ---
 
-## Installation (Blender 4.2 – 5.3.1)
+## Features (v0.3.0)
 
-1. Download **`strata_web_preflight_lite_v0.2.0.zip`** from the [Releases](releases/strata_web_preflight_lite_v0.2.0.zip) folder (or GitHub Releases tab).
+- **Evaluated Triangle & Draw-Call Audit**: Counts evaluated triangles (with modifiers via depsgraph) and material-slot draw calls against configurable mobile/desktop budgets (`PASS` / `WARN` / `FAIL`).
+- **Top 5 Heaviest Meshes**: Ranks your heaviest mesh objects by triangle count with 1-click viewport selection so you can isolate polygon bottlenecks immediately.
+- **1-Click Flagged Mesh Selection**: Dedicated viewport selection operators for meshes with unapplied scales, non-Principled BSDF materials (locale-safe `node.type == 'BSDF_PRINCIPLED'`), oversized image textures (`> 1024 px` / `2048 px` / `4096 px`), and missing UV maps.
+- **Multi-User Safe Scale Fixer**: Applies non-`1.0` object scales safely even when mesh datablocks are shared across multiple objects (automatically unlinking shared mesh data where needed, with full `Undo` support and live re-audit).
+- **GLB Payload Estimates**: Calculates estimated raw and Draco-compressed `.glb` sizes plus missing Vertex AO attribute counts.
+- **Pure Python & 100% Offline**: Native Blender 4.2+ extension (`blender_manifest.toml`, no legacy `bl_info`), zero external dependencies, zero network requests, zero telemetry.
+
+---
+
+## Installation (Blender 4.2 – 5.3+)
+
+1. Download **`strata_webgl_preflight-0.3.0.zip`** from the [GitHub Releases](https://github.com/TaGooood/strataweb-preflight-lite/releases) page (or `releases/strata_webgl_preflight-0.3.0.zip`).
 2. Open Blender → **Edit → Preferences → Get Extensions** → click the top-right **`⌄`** menu → **Install from Disk...**
-3. Select `strata_web_preflight_lite_v0.2.0.zip`.
-4. Press **`N`** in the 3D Viewport → open the **StrataWeb Lite** tab → click **Run WebGL Preflight Audit**.
+3. Select `strata_webgl_preflight-0.3.0.zip` and confirm installation.
+4. Press **`N`** in the 3D Viewport → open the **WebGL Preflight** tab → click **Run WebGL Preflight Audit**.
 
 ---
 
-## Need the Full 1-Click Pipeline? (StrataWeb Exporter Pro v0.2)
+## Building from Source
 
-If you want to go straight from Blender to a production-ready, zero-LCP interactive 3D cutaway webpage without writing Three.js boilerplate:
+```bash
+blender --command extension build --source-dir strata_webgl_preflight
+blender --command extension validate strata_webgl_preflight-0.3.0.zip
+```
 
-![StrataWeb Exporter v0.2 Live Output Demo](assets/demo.gif)
+---
 
-**[StrataWeb Exporter Pro v0.2](https://exporter.strata3d.dev)** adds:
+## Support & Bug Reports
 
-| Capability | Preflight Lite (Free) | Exporter Pro ($29 Indie / $79 Studio) |
-|---|---|---|
-| WebGL Preflight Audit (Tris, Draw Calls, Scales, Textures) | Yes | Yes |
-| **1-Click Auto-Fix** (Safe Multi-User Scale Apply + Texture Downscale) | — | Yes |
-| **Dual Cycles AO Bake** (Vertex Color AO + glTF UV Occlusion Map) | — | Yes |
-| **1:1 Blender Active Camera Sync** (Zero Jump Poster → WebGL2) | — | Yes |
-| **Draco Compression + Wired `DRACOLoader`** (e.g. 2.89 MB → 743 KB) | — | Yes |
-| **Sub-Assembly / Radial / Axial Explode + 3D Hotspots** | — | Yes |
-| **0-FPS Idle Sleep + Air-Gapped Zero-CDN Self-Hosted Mode** | — | Yes |
-
-- Live interactive 3D demo & full specs: **https://exporter.strata3d.dev**
-- Custom B2B STEP/CAD interactive web cutaways: **https://strata3d.dev**
-- Support: `ths5233v8@gmail.com`
+Found an edge-case `.blend` scene or have a feature request? Open an issue at:
+https://github.com/TaGooood/strataweb-preflight-lite/issues
 
 ---
 
